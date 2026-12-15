@@ -70,26 +70,20 @@ class ConfigurationPlan {
 
   public BeanPlan requireBeanPlan(String metaId) {
     return Optional.ofNullable(beanByMetaId.get(metaId))
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "No "
-                        + GenerateConfiguration.Bean.class
-                        + " found for meta-id '"
-                        + metaId
-                        + "'"));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "No " + GenerateConfiguration.Bean.class + " found for meta-id '" + metaId + "'"));
   }
 
   public Parameter requireParameter(String parameterKey) {
     return Optional.ofNullable(parameterByKey.get(parameterKey))
-        .orElseThrow(
-            () ->
-                new IllegalArgumentException(
-                    "No "
-                        + GenerateConfiguration.Parameter.class
-                        + " found for key '"
-                        + parameterKey
-                        + "'"));
+        .orElseThrow(() ->
+            new IllegalArgumentException(
+                "No "
+                    + GenerateConfiguration.Parameter.class
+                    + " found for key '"
+                    + parameterKey
+                    + "'"));
   }
 
   public List<BeanPlan> beanPlans() {

@@ -36,9 +36,8 @@ class MetaConfigurationConstructor {
     MethodSpec.Builder builder = MethodSpec.constructorBuilder();
     List<MetaConfigurationConstructorParameter> parameters =
         executableElement.getParameters().stream()
-            .map(
-                variableElement ->
-                    new MetaConfigurationConstructorParameter(types, variableElement))
+            .map(variableElement ->
+                new MetaConfigurationConstructorParameter(types, variableElement))
             .toList();
     parameters.stream()
         .map(parameter -> parameter.createOverridingParameterSpec(plan))
